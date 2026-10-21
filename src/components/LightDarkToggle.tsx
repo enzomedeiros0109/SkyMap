@@ -6,7 +6,7 @@ import { useTheme } from './ThemeProvider'
 
 type Props = {}
 
-const LightDarkToggle = (props: Props) => {
+const LightDarkToggle = ({}: Props) => {
    const {theme, toggleTheme} = useTheme()
    return (
       <div className='flex items-center gap-2'>
