@@ -5,6 +5,10 @@ import { API_KEY } from "@/api/api"
 import { useEffect } from "react"
 import { MapStyle, MaptilerLayer } from "@maptiler/leaflet-maptilersdk";
 import { useTheme } from "./ThemeProvider"
+import { Icon } from "leaflet"
+import markerIconUrl from "leaflet/dist/images/marker-icon.png"
+import markerRetinaIconUrl from "leaflet/dist/images/marker-icon-2x.png"
+import markerShadowUrl from "leaflet/dist/images/marker-shadow.png"
 
 type Props = {
    coords: Coords
@@ -13,6 +17,15 @@ type Props = {
 }
 
 const MAP_TILE_API_KEY = import.meta.env.VITE_MAP_TILER_API_KEY
+const markerIcon = new Icon({
+   iconUrl: markerIconUrl,
+   iconRetinaUrl: markerRetinaIconUrl,
+   shadowUrl: markerShadowUrl,
+   iconSize: [25, 41],
+   iconAnchor: [12, 41],
+   popupAnchor: [1, -34],
+   shadowSize: [41, 41]
+})
 
 const Map = ({ coords, onMapClick, mapType }: Props) => {
    const { lat, lon } = coords
@@ -26,12 +39,10 @@ const Map = ({ coords, onMapClick, mapType }: Props) => {
 
          <MapClick onMapClick={onMapClick} coords={coords} />
          <MapTileLayer/>
-         <TileLayer
+         {mapType && <TileLayer
             url={`https://tile.openweathermap.org/map/${mapType}/{z}/{x}/{y}.png?appid=${API_KEY}`}
-         >
-
-         </TileLayer>
-         <Marker position={[lat, lon]} />
+         />}
+         <Marker position={[lat, lon]} icon={markerIcon} />
       </MapContainer>
    )
 }

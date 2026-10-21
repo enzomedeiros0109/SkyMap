@@ -1,7 +1,7 @@
 import { getAirPollution } from "@/api/api"
 import type { Coords } from "@/types"
 import { useSuspenseQuery } from "@tanstack/react-query"
-import { Suspense, type Dispatch, type SetStateAction } from "react"
+import type { Dispatch, SetStateAction } from "react"
 import Card from "./cards/card"
 import { Slider } from "./ui/slider"
 import clsx from "clsx"
@@ -11,6 +11,7 @@ import { Button } from "./ui/button"
 import Hamburger from '../assets/hamburger-menu.svg?react'
 import DoubleArrow from '../assets/double-arrow.svg?react'
 import SidePanelSkeleton from "./skeletons/side-panel/SidePanelSkeleton"
+import QuerySection from "./query-section"
 
 
 type Props = {
@@ -46,9 +47,9 @@ const SidePanel = (props: Props) => {
             />
          </Button>
          <div className="h-full shadow-md bg-sidebar py-8 px-4 overflow-y-scroll">
-            <Suspense fallback={<SidePanelSkeleton/>}>
+            <QuerySection key={`${props.coords.lat}:${props.coords.lon}:pollution`} label="air pollution" fallback={<SidePanelSkeleton/>}>
                <AirPollution {...props} />
-            </Suspense>
+            </QuerySection>
          </div>
       </div>
    )
