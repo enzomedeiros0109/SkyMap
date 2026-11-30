@@ -5,7 +5,7 @@ const HourlyForecastSkeleton = () => {
   return (
     <Card
       title="Hourly Forecast"
-      childrenClassName="flex flex-row gap-6 overflow-x-scroll">
+      childrenClassName="flex flex-row gap-6 overflow-x-auto">
       {Array.from({ length: 48}).map((_, index) => (
         <div
           className="flex flex-col gap-2 items-center p-2 2xl:justify-between"

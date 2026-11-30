@@ -19,7 +19,7 @@ const SideCardSkeleton = ({}: Props) => {
             <Skeleton className="w-2 h-4 bg-sidebar" />
          </div>
 
-         <div className="flex justify-between select-none">
+         <div className="flex flex-wrap gap-1 justify-between select-none">
             {Array.from({length: 5}).reverse().map((_, index) => (
                <Skeleton key={index} className="w-12 h-6 bg-sidebar"/>
             ))}

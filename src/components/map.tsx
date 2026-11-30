@@ -39,6 +39,7 @@ const Map = ({ coords, onMapClick, mapType }: Props) => {
 
          <MapClick onMapClick={onMapClick} coords={coords} />
          <MapTileLayer/>
+         <MapResize />
          {mapType && <TileLayer
             url={`https://tile.openweathermap.org/map/${mapType}/{z}/{x}/{y}.png?appid=${API_KEY}`}
          />}
@@ -76,6 +77,20 @@ function MapTileLayer(){
 
       return () => {map.removeLayer(tileLayer)}
    }, [map, theme])
+
+   return null
+}
+
+// Leaflet only listens to window resizes; this keeps tiles correct when the
+// container itself changes size (e.g. the side panel pushing the layout).
+function MapResize() {
+   const map = useMap()
+
+   useEffect(() => {
+      const observer = new ResizeObserver(() => map.invalidateSize())
+      observer.observe(map.getContainer())
+      return () => observer.disconnect()
+   }, [map])
 
    return null
 }

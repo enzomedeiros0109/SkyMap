@@ -22,7 +22,7 @@ const CurrentWeather = ({ coords }: Props) => {
          className='md:pb-9'
       >
          <div className='flex flex-col gap-2 items-center'>
-            <h2 className='text-6xl font-semibold text-center'>{Math.round(data.current.temp)}°C</h2>
+            <h2 className='text-5xl sm:text-6xl font-semibold text-center'>{Math.round(data.current.temp)}°C</h2>
             <WeatherIcon
                source={data.current.weather[0].icon}
                className='size-18'
@@ -33,7 +33,7 @@ const CurrentWeather = ({ coords }: Props) => {
 
          <div className='flex flex-col gap-1 text-center'>
             <p className='text-xl'>Local time:</p>
-            <h3 className='text-4xl font-semibold'>{new Intl.DateTimeFormat('en-US', {
+            <h3 className='text-3xl sm:text-4xl font-semibold'>{new Intl.DateTimeFormat('en-US', {
                hour: '2-digit',
                minute: '2-digit',
                hour12: true,
@@ -42,7 +42,7 @@ const CurrentWeather = ({ coords }: Props) => {
             </h3>
          </div>
 
-         <div className='flex justify-between w-full'>
+         <div className='flex justify-around gap-2 w-full text-center'>
             <div className='flex flex-col gap-2 items-center'>
                <p className='text-gray-500'>Feels like</p>
                <p>{Math.round(data.current.feels_like)}°C</p>
