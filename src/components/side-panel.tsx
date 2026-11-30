@@ -23,14 +23,26 @@ type Props = {
 const SidePanel = (props: Props) => {
    const { isSidePanelOpen, setIsSidePanelOpen } = props
    return (
+      <>
+      {/* Backdrop: only on small screens, where the panel overlays the content */}
+      <div
+         aria-hidden="true"
+         onClick={() => setIsSidePanelOpen(false)}
+         className={clsx(
+            "fixed inset-0 z-1000 bg-black/40 transition-opacity duration-500 lg:hidden",
+            isSidePanelOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+         )}
+      />
       <div
          className={clsx(
-            "fixed top-0 right-0 h-screen sm:w-(--sidebar-width) w-50 z-1001 transition-transform duration-500",
+            "fixed top-0 right-0 h-dvh w-[calc(100vw-3.5rem)] sm:w-(--sidebar-width) z-1001 transition-transform duration-500",
             isSidePanelOpen ? 'translate-x-0' : 'translate-x-full'
          )}
       >
          <Button
             onClick={() => setIsSidePanelOpen(prev => !prev)}
+            aria-label={isSidePanelOpen ? "Close air pollution panel" : "Open air pollution panel"}
+            aria-expanded={isSidePanelOpen}
             className="mt-4 -left-10 sm:-left-12 size-10 sm:size-12 z-1002 rotate-180 shrink-0 absolute cursor-pointer bg-card  hover:bg-card-foreground/30"
          >
             <Hamburger
@@ -46,12 +58,13 @@ const SidePanel = (props: Props) => {
                )}
             />
          </Button>
-         <div className="h-full shadow-md bg-sidebar py-8 px-4 overflow-y-scroll">
+         <div className="h-full shadow-md bg-sidebar py-8 px-4 overflow-y-auto overflow-x-hidden">
             <QuerySection key={`${props.coords.lat}:${props.coords.lon}:pollution`} label="air pollution" fallback={<SidePanelSkeleton/>}>
                <AirPollution {...props} />
             </QuerySection>
          </div>
       </div>
+      </>
    )
 }
 
@@ -150,9 +163,9 @@ function AirPollution({ coords }: Props) {
                      <p>{max}</p>
                   </div>
 
-                  <div className="flex flex-col gap-1 sm:flex-row justify-between select-none">
+                  <div className="flex flex-wrap gap-1 justify-between select-none">
                      {Object.keys(pollutant).reverse().map((quality) => (
-                        <span className={clsx("px-2 py-1 rounded-md text-xs font-medium", quality === currentLevel ? qualityColor : 'bg-muted text-muted-foreground')}
+                        <span key={quality} className={clsx("px-2 py-1 rounded-md text-xs font-medium", quality === currentLevel ? qualityColor : 'bg-muted text-muted-foreground')}
                         >
                            {quality}
                         </span>

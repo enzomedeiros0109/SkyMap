@@ -18,7 +18,7 @@ const HourlyForecast = ({ coords }: Props) => {
    return (
       <Card
          title="Hourly Forecast"
-         childrenClassName="flex flex-row gap-6 overflow-x-scroll">
+         childrenClassName="flex flex-row gap-6 overflow-x-auto">
          {geocodeData.hourly.map((hour) => (
             <div
                className="flex flex-col gap-2 items-center p-2 2xl:justify-between"

@@ -14,7 +14,7 @@ const MapLegend = ({ mapType }: Props) => {
    const gradientStops = data.stops.map((stop) => `${stop.color} ${(stop.value / maxStopValue) * 100}%`).join(',')
 
    return (
-      <div className='absolute top-4 right-4 z-1000 w-96 rounded-xl shadow-lg p-4 bg-background/50 border-accent/70 text-center flex flex-col gap-3'>
+      <div className='absolute top-2 right-2 left-2 sm:left-auto sm:top-4 sm:right-4 sm:w-96 z-1000 rounded-xl shadow-lg p-3 sm:p-4bg-background/50 border-accent/70 text-center flex flex-col gap-3'>
          <h3 className="text-sm font-semibold text-foreground">{data.title}</h3>
          <div
          className="w-full h-6 rounded-xl border border-accent/70"

@@ -20,7 +20,7 @@ const CurrentWeatherSkeleton = () => {
         <Skeleton className="w-36 h-10" />
       </div>
 
-      <div className='flex justify-between w-full'>
+      <div className='flex justify-around gap-2 w-full text-center'>
         <div className='flex flex-col gap-2 items-center'>
           <p className='text-gray-500'>Feels like</p>
           <Skeleton className="w-16 h-6" />

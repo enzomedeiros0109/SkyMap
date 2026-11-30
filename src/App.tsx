@@ -18,6 +18,7 @@ import SidePanel from "./components/side-panel"
 import { TooltipProvider } from "./components/ui/tooltip"
 import LightDarkToggle from "./components/LightDarkToggle"
 import QuerySection from "./components/query-section"
+import clsx from "clsx"
 
 
 function App() {
@@ -46,8 +47,13 @@ function App() {
 
   return (
     <>
-      <div className="flex flex-col gap-8 p-8 w-full lg:w-[cal(100dvw-var(--sidebar-width))] 2xl:h-screen">
-        <div className="flex justify-start">
+      <div
+        className={clsx(
+          "flex flex-col gap-4 sm:gap-8 p-4 sm:p-8 w-full 2xl:h-dvh transition-[padding] duration-500",
+          isSidePanelOpen && "lg:pr-[calc(var(--sidebar-width)+2rem)]"
+        )}
+      >
+        <div className="flex justify-start pr-12 sm:pr-14">
           <LightDarkToggle />
         </div>
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center items-center">
@@ -71,7 +77,7 @@ function App() {
         )}
 
         <div className="grid grid-cols-1 2xl:flex-1 md:grid-cols-2 2xl:grid-cols-4 2xl:grid-rows-4 gap-4">
-          <div className="relative h-120 2xl:h-auto col-span-1 md:col-span-2 2xl:col-span-4 2xl:row-span-2 order-1 ">
+          <div className="relative h-80 sm:h-120 2xl:h-auto col-span-1 md:col-span-2 2xl:col-span-4 2xl:row-span-2 order-1 ">
             <Map coords={coords} onMapClick={onMapClick} mapType={mapType ?? ""} />
             <MapLegend mapType={mapType} />
           </div>

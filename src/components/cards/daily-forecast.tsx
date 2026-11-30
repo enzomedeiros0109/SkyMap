@@ -28,7 +28,7 @@ const DailyForecast = ({ coords }: Props) => {
                      })}
                   </p>
                   <WeatherIcon source={day.weather[0].icon}/>
-                  <p className='text-white/80'>{Math.round(day.temp.day)}°C</p>
+                  <p className='text-foreground/80'>{Math.round(day.temp.day)}°C</p>
                   <p className='text-blue-500/75'>{Math.round(day.temp.min)}°C</p>
                   <p className='text-red-500/75'>{Math.round(day.temp.max)}°C</p>
                </div>
